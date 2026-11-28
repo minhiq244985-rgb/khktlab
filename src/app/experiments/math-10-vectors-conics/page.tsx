@@ -1,5 +1,5 @@
 "use client";
-
+import ExperimentRealWorldSection from '@/components/ExperimentRealWorldSection';
 import { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -63,6 +63,6 @@ export default function ExperimentPage() {
           <Controls mode={mode} setMode={setMode} planeAngle={planeAngle} setPlaneAngle={setPlaneAngle} vecAx={vecAx} setVecAx={setVecAx} vecAy={vecAy} setVecAy={setVecAy} vecBx={vecBx} setVecBx={setVecBx} vecBy={vecBy} setVecBy={setVecBy} />
         </div>
       </div>
-    </main>
+    <div className='max-w-7xl mx-auto px-4 pb-8'><ExperimentRealWorldSection experimentId='math-10-vectors-conics'/></div></main>
   );
 }

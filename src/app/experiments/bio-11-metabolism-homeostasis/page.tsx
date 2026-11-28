@@ -1,5 +1,5 @@
 "use client";
-
+import ExperimentRealWorldSection from '@/components/ExperimentRealWorldSection';
 import { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -60,6 +60,6 @@ export default function ExperimentPage() {
           <Controls lightLux={lightLux} setLightLux={setLightLux} co2Ppm={co2Ppm} setCo2Ppm={setCo2Ppm} heartRate={heartRate} setHeartRate={setHeartRate} />
         </div>
       </div>
-    </main>
+    <div className='max-w-7xl mx-auto px-4 pb-8'><ExperimentRealWorldSection experimentId='bio-11-metabolism-homeostasis'/></div></main>
   );
 }

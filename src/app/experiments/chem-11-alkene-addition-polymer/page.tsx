@@ -1,4 +1,5 @@
 "use client";
+import ExperimentRealWorldSection from '@/components/ExperimentRealWorldSection';
 import { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -60,5 +61,5 @@ export default function ExperimentPage() { const [p1, setP1] = useState<number>(
 <input type="range" min={0} max={100} step={10} value={p2} onChange={(e) => setP2(Number(e.target.value))} className="w-full accent-emerald-500" /></div>
 <button onClick={() => setPaused((v) => !v)} className="w-full py-2.5 rounded-xl font-semibold text-sm bg-linear-to-r from-blue-600 to-purple-600 text-white">
 {paused ? "Tiếp tục" : "Tạm dừng"}
-</button></div></div></div></main>);
+</button></div></div></div><div className='max-w-7xl mx-auto px-4 pb-8'><ExperimentRealWorldSection experimentId='chem-11-alkene-addition-polymer'/></div></main>);
  }

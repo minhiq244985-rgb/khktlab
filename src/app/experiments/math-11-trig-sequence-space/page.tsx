@@ -1,5 +1,5 @@
 "use client";
-
+import ExperimentRealWorldSection from '@/components/ExperimentRealWorldSection';
 import { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -60,6 +60,6 @@ export default function ExperimentPage() {
           <Controls mode={mode} setMode={setMode} angleDeg={angleDeg} setAngleDeg={setAngleDeg} heightSA={heightSA} setHeightSA={setHeightSA} />
         </div>
       </div>
-    </main>
+    <div className='max-w-7xl mx-auto px-4 pb-8'><ExperimentRealWorldSection experimentId='math-11-trig-sequence-space'/></div></main>
   );
 }

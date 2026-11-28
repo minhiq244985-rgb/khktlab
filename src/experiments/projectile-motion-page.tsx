@@ -225,7 +225,7 @@ export default function ProjectileMotionPage() {
         title="Chuyển động ném xiên"
         description="Nghiên cứu quỹ đạo parabol dưới trọng lực với lực cản không khí thực tế và luyện tập bắn mục tiêu"
         cameraPosition={[70, 40, 70]}
-        backgroundColor="#050510"
+        backgroundColor="#162442"
         controls={null}
         dataPanel={null}
       >

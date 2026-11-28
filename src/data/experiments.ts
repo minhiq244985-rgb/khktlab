@@ -10,7 +10,9 @@ export interface Experiment {
   icon: string;
   color: string;
   topics: string[];
-  grade?: GradeLevel; // 10, 11, 12 thuộc chương trình SGK; undefined thuộc mục Khác
+  grade?: GradeLevel;
+  realWorldPhenomena?: string[];
+  applications?: string[]; // 10, 11, 12 thuộc chương trình SGK; undefined thuộc mục Khác
 }
 
 export const gradeTabs = [
@@ -1171,4 +1173,235 @@ export const experiments: Experiment[] = [
     ],
     "grade": 12
   }
+,
+{
+  "id": "phys-10-measurement-error",
+  "title": "Thực Hành Đo Lường & Sai Số Phép Đo",
+  "description": "Đo thời gian rơi bằng cổng quang điện, tính giá trị trung bình, sai số tuyệt đối và sai số tỉ đối.",
+  "category": "physics",
+  "difficulty": "Cơ bản",
+  "icon": "📏",
+  "color": "#38BDF8",
+  "topics": [
+    "Sai số hệ thống & ngẫu nhiên",
+    "Giá trị trung bình",
+    "Sai số tỉ đối δA"
+  ],
+  "grade": 10,
+  "realWorldPhenomena": [
+    "Đo chiều dài bàn bằng thước kẻ nhiều lần cho kết quả lệch vài milimét do góc nhìn.",
+    "Đồng hồ bấm giây cơ học có độ trễ phản xạ tay người khoảng 0,15 s - 0,2 s."
+  ],
+  "applications": [
+    "Hiệu chuẩn thiết bị đo lường chính xác trong phòng thí nghiệm và y tế.",
+    "Kiểm soát dung sai kích thước linh kiện cơ khí CNC và vi mạch bán dẫn."
+  ]
+},
+{
+  "id": "phys-10-newton-1",
+  "title": "Định Luật I Newton & Quán Tính",
+  "description": "Khảo sát xe trượt đệm khí không ma sát và thí nghiệm giật nhanh tấm bìa dưới cốc nước.",
+  "category": "physics",
+  "difficulty": "Cơ bản",
+  "icon": "🛷",
+  "color": "#38BDF8",
+  "topics": [
+    "Định luật I Newton",
+    "Quán tính của vật",
+    "Trạng thái cân bằng lực"
+  ],
+  "grade": 10,
+  "realWorldPhenomena": [
+    "Hành khách chúi người về phía trước khi xe buýt phanh gấp.",
+    "Giũ mạnh quần áo ướt làm các giọt nước văng ra khỏi sợi vải."
+  ],
+  "applications": [
+    "Thiết kế dây đai an toàn và túi khí ô tô để giữ người ngồi khi va chạm.",
+    "Đầu búa lỏng được tra chặt cán bằng cách gõ mạnh đuôi cán xuống nền cứng."
+  ]
+},
+{
+  "id": "phys-10-newton-2",
+  "title": "Định Luật II Newton (a = F/m)",
+  "description": "Khảo sát mối quan hệ giữa gia tốc a với lực kéo F và khối lượng m trên đệm khí.",
+  "category": "physics",
+  "difficulty": "Trung bình",
+  "icon": "🚀",
+  "color": "#0EA5E9",
+  "topics": [
+    "Định luật II Newton",
+    "Biểu thức vectơ a = F/m",
+    "Đơn vị lực Newton (N)"
+  ],
+  "grade": 10,
+  "realWorldPhenomena": [
+    "Xe tải chở nặng cần quãng đường dài hơn nhiều để tăng tốc hoặc dừng lại so với xe con.",
+    "Đá mạnh vào quả bóng đá làm bóng bay đi với gia tốc lớn hơn đá nhẹ."
+  ],
+  "applications": [
+    "Tính toán lực đẩy động cơ tên lửa và máy bay phản lực theo tải trọng.",
+    "Tối ưu khung xe đua F1 bằng sợi carbon siêu nhẹ để đạt gia tốc lớn nhất."
+  ]
+},
+{
+  "id": "phys-10-newton-3",
+  "title": "Định Luật III Newton (Lực & Phản Lực)",
+  "description": "Va chạm đàn hồi giữa hai xe cảm biến lực và chuyển động phản lực của tên lửa.",
+  "category": "physics",
+  "difficulty": "Cơ bản",
+  "icon": "⚡",
+  "color": "#0284C7",
+  "topics": [
+    "Định luật III Newton",
+    "Cặp lực trực đối",
+    "Chuyển động phản lực"
+  ],
+  "grade": 10,
+  "realWorldPhenomena": [
+    "Chèo thuyền đẩy mái chèo ra phía sau thì thuyền tiến về phía trước.",
+    "Súng giật lùi về phía vai xạ thủ ngay thời điểm viên đạn lao ra khỏi nòng."
+  ],
+  "applications": [
+    "Động cơ phản lực của máy bay và tên lửa đẩy tàu vũ trụ vào quỹ đạo.",
+    "Hệ thống vòi phun tưới cây tự xoay nhờ phản lực của dòng nước phun ra."
+  ]
+},
+{
+  "id": "phys-10-sliding-friction",
+  "title": "Lực Ma Sát Trượt & Hệ Số Ma Sát",
+  "description": "Đo lực ma sát trượt trên các bề mặt gỗ, kim loại, nhám và khảo sát độ lớn áp lực N.",
+  "category": "physics",
+  "difficulty": "Cơ bản",
+  "icon": "🧱",
+  "color": "#F59E0B",
+  "topics": [
+    "Lực ma sát trượt",
+    "Hệ số ma sát trượt μt",
+    "Công thức F_mst = μt.N"
+  ],
+  "grade": 10,
+  "realWorldPhenomena": [
+    "Đế giày dép mòn dần sau thời gian dài đi lại trên mặt đường bê tông.",
+    "Đẩy thùng hàng nặng trên sàn nhám khó hơn nhiều so với trên mặt băng trơn."
+  ],
+  "applications": [
+    "Tạo rãnh gai trên lốp ô tô và mặt đường chống trơn trượt khi trời mưa.",
+    "Sử dụng ổ bi và dầu bôi trơn trong động cơ để giảm ma sát trượt và hao mòn."
+  ]
+},
+{
+  "id": "phys-12-charles-law",
+  "title": "Định Luật Charles (Quá Trình Đẳng Áp)",
+  "description": "Nung nóng xi-lanh khí giữ áp suất không đổi, kiểm chứng V/T = hằng số và vẽ đồ thị V(T).",
+  "category": "physics",
+  "difficulty": "Trung bình",
+  "icon": "🌡️",
+  "color": "#10B981",
+  "topics": [
+    "Quá trình đẳng áp",
+    "Định luật Charles V₁/T₁ = V₂/T₂",
+    "Độ không tuyệt đối 0 K"
+  ],
+  "grade": 12,
+  "realWorldPhenomena": [
+    "Quả bóng bàn bị móp phồng tròn trở lại khi thả vào cốc nước nóng.",
+    "Lốp xe bơm quá căng dễ bị nổ khi chạy lâu dưới trời nắng nóng mùa hè."
+  ],
+  "applications": [
+    "Nguyên lý hoạt động của khinh khí cầu bay lên nhờ đốt nóng không khí bên trong.",
+    "Thiết kế khe co giãn nhiệt trên cầu thép và đường ray tàu hỏa."
+  ]
+},
+{
+  "id": "phys-12-internal-energy",
+  "title": "Nội Năng & Định Luật I Nhiệt Động Lực Học",
+  "description": "Thực hiện công nén pittông hoặc truyền nhiệt làm tăng động năng chuyển động nhiệt phân tử.",
+  "category": "physics",
+  "difficulty": "Trung bình",
+  "icon": "🔥",
+  "color": "#EF4444",
+  "topics": [
+    "Nội năng U của vật",
+    "Thực hiện công & Truyền nhiệt",
+    "Định luật I NĐLH ΔU = A + Q"
+  ],
+  "grade": 12,
+  "realWorldPhenomena": [
+    "Thân ống bơm xe đạp nóng lên rõ rệt sau khi bơm liên tục nhiều lần.",
+    "Mảnh thiên thạch bốc cháy sáng rực khi lao vào bầu khí quyển Trái Đất."
+  ],
+  "applications": [
+    "Động cơ đốt trong (xăng, diesel) biến nhiệt năng nhiên liệu thành công cơ học.",
+    "Máy điều hòa nhiệt độ và tủ lạnh vận hành chu trình nén - giãn môi chất lạnh."
+  ]
+},
+{
+  "id": "phys-12-magnetic-interaction",
+  "title": "Tương Tác Từ Giữa Hai Nam Châm & Dòng Điện",
+  "description": "Khảo sát lực hút - đẩy giữa hai cực nam châm thẳng và tương tác từ với dây dẫn mang dòng điện.",
+  "category": "physics",
+  "difficulty": "Cơ bản",
+  "icon": "🧲",
+  "color": "#EC4899",
+  "topics": [
+    "Tương tác từ",
+    "Hai cực Bắc (N) - Nam (S)",
+    "Lực từ tác dụng lên dòng điện"
+  ],
+  "grade": 12,
+  "realWorldPhenomena": [
+    "Kim la bàn luôn tự động xoay định hướng theo phương Bắc - Nam địa lý của Trái Đất.",
+    "Hai cực cùng tên của nam châm đẩy nhau mạnh mẽ khi đưa lại gần."
+  ],
+  "applications": [
+    "Tàu đệm từ Maglev nâng không chạm ray bằng lực đẩy từ trường siêu dẫn.",
+    "Chế tạo loa điện động, rơ-le điện từ và cần cẩu nam châm điện công nghiệp."
+  ]
+},
+{
+  "id": "phys-12-magnetic-field-lines",
+  "title": "Từ Phổ & Đường Sức Từ Nam Châm Thẳng - Chữ U",
+  "description": "Quan sát sự sắp xếp mạt sắt tạo từ phổ và các đường cong khép kín ra Bắc (N) vào Nam (S).",
+  "category": "physics",
+  "difficulty": "Cơ bản",
+  "icon": "🧭",
+  "color": "#8B5CF6",
+  "topics": [
+    "Từ phổ mạt sắt",
+    "Đường sức từ khép kín",
+    "Từ trường đều trong lòng nam châm chữ U"
+  ],
+  "grade": 12,
+  "realWorldPhenomena": [
+    "Cực quang rực rỡ ở hai vùng cực Trái Đất khi hạt mang điện cuốn theo đường sức từ địa cầu.",
+    "Mạt sắt rắc quanh thanh nam châm xếp thành những đường cong nối hai đầu cực."
+  ],
+  "applications": [
+    "Chụp cộng hưởng từ MRI trong y học sử dụng từ trường đều cường độ cao.",
+    "Thiết kế lõi thép kỹ thuật điện tập trung đường sức từ trong máy biến áp."
+  ]
+},
+{
+  "id": "phys-12-right-hand-rule",
+  "title": "Quy Tắc Bàn Tay Phải & Từ Trường Dòng Điện",
+  "description": "Mô phỏng 3D bàn tay phải nắm dây dẫn thẳng và ống dây Solenoid xác định chiều cảm ứng từ B.",
+  "category": "physics",
+  "difficulty": "Trung bình",
+  "icon": "✋",
+  "color": "#14B8A6",
+  "topics": [
+    "Quy tắc nắm tay phải",
+    "Từ trường dòng điện thẳng",
+    "Từ trường ống dây Solenoid"
+  ],
+  "grade": 12,
+  "realWorldPhenomena": [
+    "Kim nam châm đặt gần dây điện đang chạy tải bị lệch khỏi hướng Bắc - Nam ban đầu.",
+    "Lõi sắt non đặt trong ống dây có dòng điện trở thành nam châm điện hút được đinh sắt."
+  ],
+  "applications": [
+    "Chế tạo động cơ điện xoay chiều/một chiều và máy phát điện công nghiệp.",
+    "Ứng dụng trong chuông điện, khóa cửa từ và van điện từ tự động."
+  ]
+}
 ];

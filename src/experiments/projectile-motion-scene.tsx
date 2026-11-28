@@ -321,7 +321,7 @@ export function ProjectileMotionSceneComponent({
 
   return (
     <group>
-      <ambientLight intensity={0.5} />
+      <ambientLight intensity={1.8} />
       <directionalLight position={[30, 40, 20]} intensity={1.0} castShadow
         shadow-mapSize={[2048, 2048]} shadow-camera-far={200}
         shadow-camera-left={-100} shadow-camera-right={100}

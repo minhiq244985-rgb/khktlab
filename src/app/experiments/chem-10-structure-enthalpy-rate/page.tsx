@@ -1,5 +1,5 @@
 "use client";
-
+import ExperimentRealWorldSection from '@/components/ExperimentRealWorldSection';
 import { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -63,6 +63,6 @@ export default function ExperimentPage() {
           <Controls mode={mode} setMode={setMode} orbitalType={orbitalType} setOrbitalType={setOrbitalType} reactionType={reactionType} setReactionType={setReactionType} tempC={tempC} setTempC={setTempC} concM={concM} setConcM={setConcM} hasCatalyst={hasCatalyst} setHasCatalyst={setHasCatalyst} />
         </div>
       </div>
-    </main>
+    <div className='max-w-7xl mx-auto px-4 pb-8'><ExperimentRealWorldSection experimentId='chem-10-structure-enthalpy-rate'/></div></main>
   );
 }

@@ -207,8 +207,8 @@ export default function GasLawsPage() {
       <ExperimentContainer
         title="Khảo Sát Định Luật Boyle (Khí Lí Tưởng - Lớp 12)"
         description="Nén và giãn khí đẳng nhiệt để kiểm chứng p·V = hằng số và vẽ đường đẳng nhiệt"
-        cameraPosition={[30, 22, 30]}
-        backgroundColor="#050510"
+        cameraPosition={[0, 1.5, 22]}
+        backgroundColor="#0f1b33"
         controls={null}
         dataPanel={null}
       >

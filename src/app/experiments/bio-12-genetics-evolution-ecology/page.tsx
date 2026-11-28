@@ -1,5 +1,5 @@
 "use client";
-
+import ExperimentRealWorldSection from '@/components/ExperimentRealWorldSection';
 import { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -60,6 +60,6 @@ export default function ExperimentPage() {
           <Controls mode={mode} setMode={setMode} hasLactose={hasLactose} setHasLactose={setHasLactose} producerEnergy={producerEnergy} setProducerEnergy={setProducerEnergy} />
         </div>
       </div>
-    </main>
+    <div className='max-w-7xl mx-auto px-4 pb-8'><ExperimentRealWorldSection experimentId='bio-12-genetics-evolution-ecology'/></div></main>
   );
 }
