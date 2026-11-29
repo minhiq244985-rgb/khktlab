@@ -23,46 +23,4 @@ export function Arrow3D({ start, end, color = "#facc15", radius = 0.032, headLen
   );
 }
 
-export function BarMagnet3D({ position = [0, 0, 0], rotation = [0, 0, 0], length = 2.6, showFieldLines = true }: { position?: [number, number, number]; rotation?: [number, number, number]; length?: number; showFieldLines?: boolean }) {
-  const loops = useMemo(() => {
-    const out: { pts: [number, number, number][]; mid: [number, number, number]; inMid: [number, number, number] }[] = [];
-    const phis = [0, Math.PI / 3, (2 * Math.PI) / 3, Math.PI, (4 * Math.PI) / 3, (5 * Math.PI) / 3];
-    const rMaxes = [1.1, 1.75, 2.5];
-    const half = length / 2;
-    for (const phi of phis) {
-      for (let ri = 0; ri < rMaxes.length; ri++) {
-        const rMax = rMaxes[ri];
-        const pts: [number, number, number][] = [];
-        const steps = 44;
-        for (let i = 0; i <= steps; i++) {
-          const th = 0.18 + (i / steps) * (Math.PI - 0.36);
-          const rad = rMax * Math.pow(Math.sin(th), 2);
-          const x = half * Math.cos(th) + rMax * 0.55 * Math.pow(Math.sin(th), 2) * Math.cos(th);
-          pts.push([x, rad * Math.cos(phi), rad * Math.sin(phi)]);
-        }
-        const rIn = (ri + 1) * 0.06;
-        const yIn = rIn * Math.cos(phi), zIn = rIn * Math.sin(phi);
-        pts.push([-half, yIn, zIn], [half, yIn, zIn], pts[0]);
-        const mid = pts[Math.floor(steps / 2)];
-        out.push({ pts, mid, inMid: [0, yIn, zIn] });
-      }
-    }
-    return out;
-  }, [length]);
-
-  return (
-    <group position={position} rotation={rotation}>
-      <mesh position={[-length / 4, 0, 0]} castShadow><boxGeometry args={[length / 2, 0.56, 0.56]} /><meshStandardMaterial color="#2563eb" roughness={0.35} /></mesh>
-      <mesh position={[length / 4, 0, 0]} castShadow><boxGeometry args={[length / 2, 0.56, 0.56]} /><meshStandardMaterial color="#dc2626" roughness={0.35} /></mesh>
-      <Html position={[-length / 4, 0, 0.32]} center distanceFactor={9}><span className="font-extrabold text-white text-sm pointer-events-none select-none">S</span></Html>
-      <Html position={[length / 4, 0, 0.32]} center distanceFactor={9}><span className="font-extrabold text-white text-sm pointer-events-none select-none">N</span></Html>
-      {showFieldLines && loops.map((lp, idx) => (
-        <group key={idx}>
-          <Line points={lp.pts} color="#38bdf8" lineWidth={1.6} transparent opacity={0.78} />
-          <mesh position={lp.mid} rotation={[0, 0, Math.PI / 2]}><coneGeometry args={[0.055, 0.16, 10]} /><meshBasicMaterial color="#facc15" /></mesh>
-          <mesh position={lp.inMid} rotation={[0, 0, -Math.PI / 2]}><coneGeometry args={[0.04, 0.12, 8]} /><meshBasicMaterial color="#34d399" /></mesh>
-        </group>
-      ))}
-    </group>
-  );
-}
+export function BarMagnet3D({position=[0,0,0],rotation=[0,0,0],length=2.6,showFieldLines=true}:{position?:[number,number,number];rotation?:[number,number,number];length?:number;showFieldLines?:boolean}){const half=length/2,loops=[0.75,1.45,2.25];return(<group position={position} rotation={rotation}><mesh position={[-half/2,0,0]}><boxGeometry args={[half,0.52,0.52]}/><meshStandardMaterial color='#dc2626'/></mesh><mesh position={[half/2,0,0]}><boxGeometry args={[half,0.52,0.52]}/><meshStandardMaterial color='#1d4ed8'/></mesh><Html position={[-half/2,0,0.32]} center><span className='text-white font-black text-sm select-none'>N</span></Html><Html position={[half/2,0,0.32]} center><span className='text-white font-black text-sm select-none'>S</span></Html>{showFieldLines&&[-1,1].map(s=>loops.map((ry,k)=>{const pts:[number,number,number][]=[];for(let m=0;m<=36;m++){const a=(m/36)*Math.PI;pts.push([-Math.cos(a)*(half+k*0.28),s*Math.sin(a)*ry,0]);}return(<group key={s+'_'+k}><Line points={pts} color='#38bdf8' lineWidth={2}/><Arrow3D start={[-0.12,s*ry,0]} end={[0.24,s*ry,0]} color='#38bdf8' headLength={0.16} headRadius={0.055}/></group>);}))}{showFieldLines&&(<group><Line points={[[-half-1.5,0,0],[-half,0,0]]} color='#38bdf8' lineWidth={2}/><Arrow3D start={[-half-0.3,0,0]} end={[-half-1.1,0,0]} color='#38bdf8' headLength={0.16} headRadius={0.055}/><Line points={[[half,0,0],[half+1.5,0,0]]} color='#38bdf8' lineWidth={2}/><Arrow3D start={[half+1.1,0,0]} end={[half+0.3,0,0]} color='#38bdf8' headLength={0.16} headRadius={0.055}/><Arrow3D start={[half*0.6,0,0.3]} end={[-half*0.6,0,0.3]} color='#facc15' headLength={0.16} headRadius={0.055} label='S → N'/></group>)}</group>);}

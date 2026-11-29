@@ -352,9 +352,9 @@ export function ProjectileMotionSceneComponent({
           <group key={i} position={[dist, 0, -4]}>
             <mesh>
               <boxGeometry args={[0.08, 0.5, 0.5]} />
-              <meshStandardMaterial color="#3a3a5a" />
+              <meshStandardMaterial color="#38bdf8" />
             </mesh>
-            <Text position={[0, 0.8, 0]} fontSize={0.5} color="#6a6a8a" anchorX="center" anchorY="middle">
+            <Text position={[0, 0.8, 0]} fontSize={0.5} color="#e0f2fe" anchorX="center" anchorY="middle">
               {`${dist}m`}
             </Text>
           </group>
@@ -367,9 +367,9 @@ export function ProjectileMotionSceneComponent({
           <group key={i} position={[-2, h, 0]}>
             <mesh>
               <boxGeometry args={[1, 0.06, 0.06]} />
-              <meshStandardMaterial color="#2a2a4a" />
+              <meshStandardMaterial color="#facc15" />
             </mesh>
-            <Text position={[-0.8, 0, 0]} fontSize={0.35} color="#4a4a6a" anchorX="center">
+            <Text position={[-0.8, 0, 0]} fontSize={0.48} color="#fef08a" anchorX="center">
               {`${h}m`}
             </Text>
           </group>
