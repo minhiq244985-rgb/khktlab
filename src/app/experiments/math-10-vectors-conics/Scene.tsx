@@ -74,7 +74,7 @@ export default function Scene({ mode, planeAngle, vecAx, vecAy, vecBx, vecBy }: 
           </group>
         )}
 
-        <OrbitControls enableDamping />
+        <Html position={[0,2.4,0]} center><div className='px-3 py-1 rounded-full bg-slate-950/90 border border-amber-400/50 text-[11px] font-bold text-amber-300 whitespace-nowrap shadow'>PhET Interactive HUD • Kéo chuột xoay 3D • Cuộn phóng to</div></Html><OrbitControls enableDamping />
         <Environment files="/hdri/dikhololo_night_1k.hdr" />
       </Canvas>
     </div>
