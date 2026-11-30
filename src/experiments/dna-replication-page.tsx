@@ -178,7 +178,7 @@ export default function DNAReplicationPage() {
   return (
     <div className="w-full h-screen relative">
       <ExperimentContainer
-        title="Nhân đôi DNA"
+        title="Nhân đôi DNA (Sinh Học 12)"
         description="Trực quan hóa từng bước quá trình nhân đôi DNA theo nguyên tắc bán bảo toàn"
         cameraPosition={[0, 0, 16]}
         backgroundColor="#050510"

@@ -148,7 +148,7 @@ export default function CellularRespirationPage() {
   return (
     <div className="w-full h-screen relative">
       <ExperimentContainer
-        title="Hô hấp tế bào"
+        title="Hô hấp tế bào (Sinh Học 10)"
         description="Quá trình tạo năng lượng ATP qua 4 giai đoạn: ~38 ATP từ mỗi phân tử glucose"
         cameraPosition={[0, 0, 13]}
         backgroundColor="#050510"

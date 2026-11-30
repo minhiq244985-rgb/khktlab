@@ -181,7 +181,7 @@ export default function ProteinSynthesisPage() {
   return (
     <div className="w-full h-screen relative">
       <ExperimentContainer
-        title="Tổng hợp Protein"
+        title="Tổng hợp Protein (Sinh Học 12)"
         description="Mô phỏng phiên mã và dịch mã - Dogma trung tâm của sinh học"
         cameraPosition={[0, 0, 14]}
         backgroundColor="#050510"

@@ -7,6 +7,6 @@ export default function Route() {
 }
 
 export const metadata = {
-  title: "Molecular Diffusion - Interactive Chemistry Simulation",
-  description: "Watch particles diffuse through a membrane between two gases. Control temperature and concentration gradients in 3D. Free virtual chemistry lab.",
+  title: "Molecular Diffusion & Osmosis - Interactive Biology Lab",
+  description: "Watch particles diffuse and undergo osmosis through a semipermeable cell membrane in 3D. Free virtual biology simulation.",
 };

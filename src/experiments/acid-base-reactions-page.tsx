@@ -184,7 +184,7 @@ export default function AcidBaseReactionsPage() {
   return (
     <>
       <ExperimentContainer
-        title="Phản ứng Axit - Bazơ"
+        title="Phản ứng Axit - Bazơ (Hóa Học 11)"
         description="Phản ứng trung hòa: HCl + NaOH → NaCl + H₂O"
         cameraPosition={[0, 2, 10]}
         backgroundColor="#050510"

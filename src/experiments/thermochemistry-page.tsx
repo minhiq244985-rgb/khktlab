@@ -199,7 +199,7 @@ export default function ThermochemistryPage() {
   return (
     <>
       <ExperimentContainer
-        title="Nhiệt hóa học"
+        title="Nhiệt hóa học (Hóa Học 10)"
         description="So sánh sự biến thiên năng lượng trong phản ứng tỏa nhiệt và thu nhiệt"
         cameraPosition={[8, 6, 8]}
         backgroundColor="#050510"

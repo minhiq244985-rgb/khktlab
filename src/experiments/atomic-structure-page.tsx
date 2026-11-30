@@ -167,7 +167,7 @@ export default function AtomicStructurePage() {
   return (
     <>
       <ExperimentContainer
-        title="Cấu trúc nguyên tử"
+        title="Cấu trúc nguyên tử (Hóa Học 10)"
         description="Khám phá mô hình nguyên tử Bohr với hình ảnh trực quan 3D tương tác"
         cameraPosition={[12, 8, 12]}
         backgroundColor="#050510"

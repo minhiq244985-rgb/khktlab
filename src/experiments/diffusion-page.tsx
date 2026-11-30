@@ -130,7 +130,7 @@ export default function DiffusionPage() {
   return (
     <>
       <ExperimentContainer
-        title="Khuếch tán phân tử"
+        title="Khuếch tán & Thẩm thấu (Sinh Học 10)"
         description="Chuyển động của các hạt từ vùng nồng độ cao sang vùng nồng độ thấp qua màng bán thấm"
         cameraPosition={[0, 2, 12]}
         backgroundColor="#050510"

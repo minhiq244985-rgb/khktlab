@@ -78,12 +78,12 @@ export const EXPERIMENTS: Record<string, { title: string; subject: Subject }> = 
     "subject": "Toán Học"
   },
   "acid-base-reactions": {
-    "title": "Phản Ứng Axit - Bazơ (Vật Lý 11)",
-    "subject": "Vật Lý"
+    "title": "Phản Ứng Axit - Bazơ (Hóa Học 11)",
+    "subject": "Hóa Học"
   },
   "atomic-structure": {
-    "title": "Cấu Tạo Nguyên Tử & Quỹ Đạo Electron (Vật Lý 10)",
-    "subject": "Vật Lý"
+    "title": "Cấu Tạo Nguyên Tử & Quỹ Đạo Electron (Hóa Học 10)",
+    "subject": "Hóa Học"
   },
   "calculus-visualizer": {
     "title": "Trực Quan Hóa Giải Tích (Đạo Hàm & Tích Phân) (Toán Học 12)",
@@ -94,8 +94,8 @@ export const EXPERIMENTS: Record<string, { title: string; subject: Subject }> = 
     "subject": "Sinh Học"
   },
   "cellular-respiration": {
-    "title": "Hô Hấp Tế Bào (Hóa Học 10)",
-    "subject": "Hóa Học"
+    "title": "Hô Hấp Tế Bào (Sinh Học 10)",
+    "subject": "Sinh Học"
   },
   "chemical-bonding": {
     "title": "Liên Kết Hóa Học 3D (Hóa Học 10)",
@@ -110,12 +110,12 @@ export const EXPERIMENTS: Record<string, { title: string; subject: Subject }> = 
     "subject": "Hóa Học"
   },
   "diffusion": {
-    "title": "Khuếch Tán & Thẩm Thấu (Vật Lý 10)",
-    "subject": "Vật Lý"
+    "title": "Khuếch Tán & Thẩm Thấu (Sinh Học 10)",
+    "subject": "Sinh Học"
   },
   "dna-replication": {
-    "title": "Quá Trình Nhân Đôi DNA (Hóa Học 12)",
-    "subject": "Hóa Học"
+    "title": "Quá Trình Nhân Đôi DNA (Sinh Học 12)",
+    "subject": "Sinh Học"
   },
   "doppler": {
     "title": "Hiệu Ứng Doppler (Vật Lý)",
@@ -194,16 +194,16 @@ export const EXPERIMENTS: Record<string, { title: string; subject: Subject }> = 
     "subject": "Vật Lý"
   },
   "protein-synthesis": {
-    "title": "Tổng Hợp Protein (Phiên Mã & Dịch Mã) (Hóa Học 12)",
-    "subject": "Hóa Học"
+    "title": "Tổng Hợp Protein (Phiên Mã & Dịch Mã) (Sinh Học 12)",
+    "subject": "Sinh Học"
   },
   "refraction": {
     "title": "Khúc Xạ Ánh Sáng & Định Luật Snell (Vật Lý)",
     "subject": "Vật Lý"
   },
   "thermochemistry": {
-    "title": "Nhiệt Hóa Học & Phản Ứng Thu/Tỏa Nhiệt (Vật Lý 10)",
-    "subject": "Vật Lý"
+    "title": "Nhiệt Hóa Học & Phản Ứng Thu/Tỏa Nhiệt (Hóa Học 10)",
+    "subject": "Hóa Học"
   },
   "titration": {
     "title": "Chuẩn Độ Axit - Bazơ (Hóa Học 11)",
