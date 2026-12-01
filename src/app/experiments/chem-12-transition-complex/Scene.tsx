@@ -1,80 +1,166 @@
-"use client";
-import { useRef, useMemo } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Html, Line } from "@react-three/drei";
-import * as THREE from "three";
-function Sim({ p1, p2, paused }: { p1: number;
- p2: number;
- paused: boolean }) { const ref = useRef<THREE.Group>(null);
- const tRef = useRef(0);
- const items = useMemo(() => Array.from({ length: 28 }, (_, i) => i), []);
- const mode: string = "molecule";
- useFrame((_, d) => { if (paused || !ref.current) return;
- tRef.current += d;
- const t = tRef.current;
- if (mode === "orbit") ref.current.rotation.y += d * p1 * 0.7;
- else if (mode === "helix" || mode === "molecule" || mode === "nuclear") ref.current.rotation.y += d * (0.4 + p2 * 0.25);
- else if (mode === "heart") { const b = 1 + Math.pow(Math.sin(t * (p1 / 60) * Math.PI), 4) * 0.22;
- ref.current.scale.set(b, b, b);
- } else if (mode === "lever") ref.current.rotation.z = THREE.MathUtils.clamp((p1 * p2 - 120) * 0.002, -0.45, 0.45);
- else if (mode === "incline") { const r = (p1 * Math.PI) / 180;
- const sl = ((t * (1 + Math.sin(r) * 3)) % 3.2) - 1.6;
- ref.current.position.set(sl * Math.cos(r), -sl * Math.sin(r) + 0.3, 0);
- ref.current.rotation.z = -r;
- } else if (mode === "emwave" || mode === "barton") ref.current.children.forEach((c, i) => { c.position.y = Math.sin(t * p1 * 1.4 - i * 0.35) * (p2 * 0.65);
- });
- else ref.current.children.forEach((c, i) => { const sp = 0.6 + Math.abs(p1) * 0.04;
- c.position.set(Math.sin(t * sp + i * 1.1) * 1.45, Math.cos(t * sp + i * 1.7) * 1.15, Math.sin(t * sp + i * 2.3) * 1.45);
- });
- });
- const rad = (p1 * Math.PI) / 180;
- return (<group>
-<gridHelper args={[8, 16, "#1e293b", "#0f172a"]} position={[0, -2.1, 0]} />
-{mode === "vectors" && <group>
-<Line points={[[0,0,0],[Math.cos(rad/2)*2.4,Math.sin(rad/2)*2.4,0]]} color="#38bdf8" lineWidth={4} />
-<Line points={[[0,0,0],[Math.cos(-rad/2)*2.4,Math.sin(-rad/2)*2.4,0]]} color="#f472b6" lineWidth={4} />
-<Line points={[[0,0,0],[-2.4*Math.cos(rad/2),0,0]]} color="#34d399" lineWidth={4} /></group>}{mode === "incline" && <Line points={[[-2.2*Math.cos(rad),2.2*Math.sin(rad),0],[2.2*Math.cos(rad),-2.2*Math.sin(rad),0]]} color="#64748b" lineWidth={6} />}
-<group ref={ref}>
-{items.map((i) => { const t = (i / 28) * Math.PI * 4;
- let pos: [number, number, number] = [0, 0, 0];
- let col = "#F472B6";
- let r = 0.14;
- if (mode === "helix") { const st = i % 2 === 0 ? 1 : -1;
- pos = [Math.cos(t)*0.9*st, (i-14)*0.14, Math.sin(t)*0.9*st];
- col = i%2===0?"#38bdf8":"#f472b6";
- } else if (mode === "emwave") { pos = [(i-14)*0.22, 0, i%2===0?0.5:-0.5];
- col = i%2===0?"#38bdf8":"#f43f5e";
- } else if (mode === "barton") { pos = [(i-14)*0.22, 0, 0];
- col = i===Math.round(p1*10)%28?"#f43f5e":"#a855f7";
- r=0.12;
- } else if (mode === "orbit") { pos = i===0?[0,1.8,0]:[Math.cos(t)*p2,-0.4,Math.sin(t)*p2];
- col=i===0?"#fbbf24":"#38bdf8";
- r=i===0?0.2:0.12;
- } else if (mode === "heart") { const a=(i/28)*Math.PI*2;
- pos=[Math.cos(a)*0.95,Math.sin(a)*1.1,Math.sin(a*2)*0.5];
- col=i%2===0?"#ef4444":"#3b82f6";
- r=0.24;
- } else if (mode === "lever") { pos=[(i-14)*0.18,0,0];
- col=i<14?"#38bdf8":"#f59e0b";
- r=0.13;
- } else if (mode === "incline") { if (i>0) return null;
- r=0.28;
- } else { const a=(i/28)*Math.PI*2;
- pos=[Math.cos(a*2)*1.1,Math.sin(a*3)*0.9,Math.sin(a)*1.1];
- col=i%3===0?"#38bdf8":i%3===1?"#f472b6":"#34d399";
- } return <mesh key={i} position={pos}>
-<sphereGeometry args={[r,20,20]} />
-<meshStandardMaterial color={col} emissive={col} emissiveIntensity={0.25} /></mesh>;
- })}
-</group>
-<Html position={[0, 2.35, 0]} center>
-<div className="px-3.5 py-1 rounded-full bg-slate-900/90 border border-white/15 text-xs font-bold text-white whitespace-nowrap">Hình Học Phức Chất Kim Loại Chuyển Tiếp ({p1} | {p2})</div></Html></group>);
- }export default function Scene(props: { p1: number;
- p2: number;
- paused: boolean }) { return <div className="w-full h-full bg-[#060913]">
-<Canvas camera={{ position: [0, 1.2, 6.2], fov: 45 }} dpr={[1, 2]}>
-<ambientLight intensity={0.7} />
-<directionalLight position={[6, 8, 6]} intensity={1.3} />
-<Sim {...props} />
-<OrbitControls enableDamping /></Canvas></div>;
- }
+'use client';
+
+import { useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls, Environment, Grid, Html } from '@react-three/drei';
+import * as THREE from 'three';
+
+interface ComplexProps {
+  p1?: number; // 1: Bát diện [Cu(H2O)6]2+, 2: Tứ diện [Zn(OH)4]2-, 3: Vuông phẳng [Pt(NH3)2Cl2]
+  p2?: number; // rotation speed
+  paused?: boolean;
+}
+
+function CoordBond({ end }: { end: [number, number, number] }) {
+  const s = new THREE.Vector3(0, 0, 0);
+  const e = new THREE.Vector3(...end);
+  const dir = new THREE.Vector3().subVectors(e, s);
+  const len = dir.length();
+  const mid = dir.clone().multiplyScalar(0.5);
+  const quat = new THREE.Quaternion().setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    dir.clone().normalize()
+  );
+  return (
+    <mesh position={mid} quaternion={quat}>
+      <cylinderGeometry args={[0.045, 0.045, len, 12]} />
+      <meshStandardMaterial color='#facc15' roughness={0.3} />
+    </mesh>
+  );
+}
+
+function Sim({ p1 = 1, p2 = 1.5, paused = false }: ComplexProps) {
+  const grp = useRef<THREE.Group>(null);
+  useFrame((_, d) => {
+    if (!paused && grp.current) grp.current.rotation.y += d * 0.45 * p2;
+  });
+
+  const configs = {
+    1: {
+      name: '[Cu(H₂O)₆]²⁺ — Phức chất Bát diện (Octahedral)',
+      detail: 'Số phối trí = 6 • Góc liên kết 90° • Màu xanh lam đặc trưng',
+      metalCol: '#0ea5e9',
+      metalLbl: 'Cu²⁺',
+      polyScale: 1.55,
+      ligands: [
+        { pos: [1.55, 0, 0] as [number, number, number], col: '#ef4444', lbl: 'H₂O' },
+        { pos: [-1.55, 0, 0] as [number, number, number], col: '#ef4444', lbl: 'H₂O' },
+        { pos: [0, 1.55, 0] as [number, number, number], col: '#ef4444', lbl: 'H₂O' },
+        { pos: [0, -1.55, 0] as [number, number, number], col: '#ef4444', lbl: 'H₂O' },
+        { pos: [0, 0, 1.55] as [number, number, number], col: '#ef4444', lbl: 'H₂O' },
+        { pos: [0, 0, -1.55] as [number, number, number], col: '#ef4444', lbl: 'H₂O' },
+      ],
+    },
+    2: {
+      name: '[Zn(OH)₄]²⁻ — Phức chất Tứ diện (Tetrahedral)',
+      detail: 'Số phối trí = 4 • Góc liên kết 109,5° • Không màu',
+      metalCol: '#94a3b8',
+      metalLbl: 'Zn²⁺',
+      polyScale: 1.5,
+      ligands: [
+        { pos: [0, 1.5, 0] as [number, number, number], col: '#ef4444', lbl: 'OH⁻' },
+        { pos: [1.41, -0.5, 0] as [number, number, number], col: '#ef4444', lbl: 'OH⁻' },
+        { pos: [-0.71, -0.5, 1.22] as [number, number, number], col: '#ef4444', lbl: 'OH⁻' },
+        { pos: [-0.71, -0.5, -1.22] as [number, number, number], col: '#ef4444', lbl: 'OH⁻' },
+      ],
+    },
+    3: {
+      name: '[Pt(NH₃)₂Cl₂] — Phức chất Vuông phẳng (Square Planar)',
+      detail: 'Số phối trí = 4 • Góc liên kết 90° • Cisplatin trị ung thư',
+      metalCol: '#cbd5e1',
+      metalLbl: 'Pt²⁺',
+      polyScale: 1.5,
+      ligands: [
+        { pos: [1.45, 0, 0] as [number, number, number], col: '#2563eb', lbl: 'NH₃' },
+        { pos: [0, 0, 1.45] as [number, number, number], col: '#2563eb', lbl: 'NH₃' },
+        { pos: [-1.45, 0, 0] as [number, number, number], col: '#22c55e', lbl: 'Cl⁻' },
+        { pos: [0, 0, -1.45] as [number, number, number], col: '#22c55e', lbl: 'Cl⁻' },
+      ],
+    },
+  };
+
+  const cfg = configs[(p1 as 1 | 2 | 3) || 1] || configs[1];
+
+  return (
+    <group>
+      <color attach='background' args={['#081020']} />
+      <ambientLight intensity={0.85} />
+      <directionalLight position={[5, 8, 6]} intensity={1.6} />
+      <Grid position={[0, -2.0, 0]} infiniteGrid cellColor='#1e293b' sectionColor='#334155' />
+
+      <Html position={[0, 2.35, 0]} center>
+        <div className='px-4 py-1.5 rounded-xl bg-slate-950/90 border border-pink-400/50 text-xs text-white whitespace-nowrap shadow-lg text-center'>
+          <div className='font-bold text-pink-300'>{cfg.name}</div>
+          <div className='text-[11px] text-sky-300'>{cfg.detail}</div>
+        </div>
+      </Html>
+
+      <group ref={grp}>
+        {/* Translucent coordination polyhedron */}
+        {p1 === 1 && (
+          <mesh>
+            <octahedronGeometry args={[1.55, 0]} />
+            <meshPhysicalMaterial color='#38bdf8' transparent opacity={0.18} roughness={0.1} />
+          </mesh>
+        )}
+        {p1 === 2 && (
+          <mesh rotation={[0, Math.PI / 2, 0]}>
+            <tetrahedronGeometry args={[1.55, 0]} />
+            <meshPhysicalMaterial color='#94a3b8' transparent opacity={0.18} roughness={0.1} />
+          </mesh>
+        )}
+        {p1 === 3 && (
+          <mesh rotation={[-Math.PI / 2, 0, Math.PI / 4]}>
+            <planeGeometry args={[2.1, 2.1]} />
+            <meshPhysicalMaterial
+              color='#a855f7'
+              transparent
+              opacity={0.22}
+              side={THREE.DoubleSide}
+            />
+          </mesh>
+        )}
+
+        {/* Central metal ion */}
+        <mesh>
+          <sphereGeometry args={[0.42, 32, 32]} />
+          <meshStandardMaterial color={cfg.metalCol} metalness={0.65} roughness={0.2} />
+        </mesh>
+        <Html position={[0, 0, 0.48]} center>
+          <span className='text-[11px] font-black text-white bg-slate-950/75 px-1.5 py-0.5 rounded pointer-events-none'>
+            {cfg.metalLbl}
+          </span>
+        </Html>
+
+        {/* Ligands */}
+        {cfg.ligands.map((lg, i) => (
+          <group key={i}>
+            <CoordBond end={lg.pos} />
+            <mesh position={lg.pos}>
+              <sphereGeometry args={[0.28, 24, 24]} />
+              <meshStandardMaterial color={lg.col} roughness={0.28} />
+            </mesh>
+            <Html position={[lg.pos[0], lg.pos[1] + 0.38, lg.pos[2]]} center>
+              <span className='text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-950/85 text-white whitespace-nowrap'>
+                {lg.lbl}
+              </span>
+            </Html>
+          </group>
+        ))}
+      </group>
+
+      <OrbitControls enableDamping />
+      <Environment files='/hdri/dikhololo_night_1k.hdr' />
+    </group>
+  );
+}
+
+export default function Scene(props: ComplexProps) {
+  return (
+    <div className='w-full h-full bg-[#081020]'>
+      <Canvas camera={{ position: [0, 1.2, 5.6], fov: 45 }} dpr={[1, 2]}>
+        <Sim {...props} />
+      </Canvas>
+    </div>
+  );
+}

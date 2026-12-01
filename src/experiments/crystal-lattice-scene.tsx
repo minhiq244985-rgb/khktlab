@@ -2,7 +2,7 @@
 
 import { useRef, useMemo, useEffect, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Line } from "@react-three/drei";
+import { Line, Html } from "@react-three/drei";
 import * as THREE from "three";
 
 export interface CrystalLatticeData {
@@ -260,6 +260,13 @@ export function CrystalLatticeSceneComponent({
           </mesh>
         ))}
       </group>
+
+      <Html position={[0, 3.2, 0]} center>
+        <div className="px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-purple-400/50 text-xs font-bold text-white whitespace-nowrap shadow">
+          Mạng tinh thể {latticeType} • Số phối trí: {latticeData[latticeType].coordinationNumber} • Độ đặc khít:{" "}
+          {latticeData[latticeType].packingEfficiency}%
+        </div>
+      </Html>
 
       <gridHelper args={[12, 24, "#1a1a3e", "#1a1a3e"]} position={[0, -3, 0]} />
     </>

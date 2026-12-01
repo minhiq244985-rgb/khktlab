@@ -3,7 +3,7 @@
 import { useRef, useMemo, useEffect, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { Line } from "@react-three/drei";
+import { Line, Html } from "@react-three/drei";
 
 // Dữ liệu nguyên tố từ Z=1 đến 20 (Hiđro đến Canxi)
 const ELEMENTS: Record<number, { name: string; symbol: string; massNumber: number }> = {
@@ -341,15 +341,24 @@ export function AtomicStructureSceneComponent({
         ))}
       </group>
 
-      {/* Element label */}
-      <mesh position={[0, shellRadii[electronConfig.length - 1] + 1.5, 0]}>
-        <planeGeometry args={[3, 0.8]} />
-        <meshBasicMaterial
-          color="#0a0a1a"
-          transparent
-          opacity={0.85}
-        />
-      </mesh>
+      {/* Element label (PhET Build an Atom style) */}
+      <Html position={[0, (shellRadii[electronConfig.length - 1] || 1) + 1.4, 0]} center>
+        <div className="px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-400/50 text-xs text-white whitespace-nowrap shadow-lg flex items-center gap-3">
+          <span className="font-black text-cyan-300 text-sm">
+            {elementData.symbol} — {elementData.name}
+          </span>
+          <span>
+            Z = <b className="text-rose-400 font-mono">{protons}p</b>
+          </span>
+          <span>
+            N = <b className="text-slate-300 font-mono">{neutrons}n</b>
+          </span>
+          <span>
+            e⁻ = <b className="text-sky-300 font-mono">{electronConfig.join(" / ")}</b>
+          </span>
+          <span className="text-emerald-300 font-semibold">Trung hòa điện</span>
+        </div>
+      </Html>
 
       {/* Ambient light */}
       <ambientLight intensity={0.4} />

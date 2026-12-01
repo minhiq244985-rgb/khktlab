@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Line } from '@react-three/drei';
+import { Line, Html } from '@react-three/drei';
 import * as THREE from 'three';
 
 export interface AcidBaseReactionsData {
@@ -365,14 +365,16 @@ export function AcidBaseReactionsSceneComponent({
         </mesh>
 
         {/* Labels */}
-        <mesh position={[-1.5, 1.8, 0]}>
-          <boxGeometry args={[0.8, 0.3, 0.05]} />
-          <meshBasicMaterial color="#ff4444" />
-        </mesh>
-        <mesh position={[1.5, 1.8, 0]}>
-          <boxGeometry args={[0.8, 0.3, 0.05]} />
-          <meshBasicMaterial color="#4444ff" />
-        </mesh>
+        <Html position={[-1.5, 1.85, 0]} center>
+          <span className="px-2.5 py-1 rounded-lg bg-rose-950/90 border border-rose-400/50 text-xs font-bold text-rose-200 whitespace-nowrap">
+            Cốc Axit ({acidType} {acidConcentration}M)
+          </span>
+        </Html>
+        <Html position={[1.5, 1.85, 0]} center>
+          <span className="px-2.5 py-1 rounded-lg bg-blue-950/90 border border-blue-400/50 text-xs font-bold text-blue-200 whitespace-nowrap">
+            Cốc Bazơ (NaOH {baseConcentration}M)
+          </span>
+        </Html>
 
         {/* Pour stream */}
         {physicsRef.current.pourProgress < 1 && (
@@ -418,6 +420,11 @@ export function AcidBaseReactionsSceneComponent({
 
         {/* pH Indicator Bar */}
         <group position={[3, 0, 0]}>
+          <Html position={[0, 1.75, 0]} center>
+            <span className="px-2 py-0.5 rounded bg-slate-950/90 border border-white/20 text-xs font-mono font-bold text-white whitespace-nowrap">
+              pH = {data.pH.toFixed(1)}
+            </span>
+          </Html>
           {/* Background */}
           <mesh>
             <boxGeometry args={[0.4, 3, 0.1]} />
@@ -452,6 +459,11 @@ export function AcidBaseReactionsSceneComponent({
 
         {/* Thermometer */}
         <group position={[-3, 0, 0]}>
+          <Html position={[0, 1.75, 0]} center>
+            <span className="px-2 py-0.5 rounded bg-slate-950/90 border border-amber-400/40 text-xs font-mono font-bold text-amber-300 whitespace-nowrap">
+              T = {(data.temperature - 273.15).toFixed(1)}°C
+            </span>
+          </Html>
           {/* Thermometer body */}
           <mesh>
             <cylinderGeometry args={[0.1, 0.1, 3, 16]} />

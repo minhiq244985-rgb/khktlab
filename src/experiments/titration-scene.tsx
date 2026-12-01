@@ -3,7 +3,7 @@
 import { useRef, useMemo, useState, useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { Line } from "@react-three/drei";
+import { Line, Html } from "@react-three/drei";
 
 export interface TitrationData {
   dropsAdded: number;
@@ -550,6 +550,11 @@ export function TitrationSceneComponent({
 
       {/* === pH CURVE GRAPH === */}
       <group position={[-1.8, 1.5, 0]}>
+        <Html position={[0, 1.38, 0]} center>
+          <span className="px-2.5 py-0.5 rounded bg-slate-950/90 border border-purple-400/40 text-[11px] font-bold text-purple-200 whitespace-nowrap">
+            Đường cong chuẩn độ pH ({acidType} + {baseType})
+          </span>
+        </Html>
         {/* Graph background */}
         <mesh position={[0, 0, -0.02]}>
           <planeGeometry args={[2.8, 2.4]} />
@@ -630,6 +635,12 @@ export function TitrationSceneComponent({
 
       {/* === pH DISPLAY === */}
       <group position={[1.8, 2, 0]}>
+        <Html position={[0, 0.45, 0]} center>
+          <div className="px-3 py-1 rounded-lg bg-slate-950/95 border border-cyan-400/50 text-xs font-mono font-bold text-white whitespace-nowrap shadow">
+            pH = <span className="text-cyan-300">{data.currentPH.toFixed(2)}</span> • V ={" "}
+            <span className="text-pink-300">{data.volumeAdded.toFixed(1)} mL</span>
+          </div>
+        </Html>
         {/* Display housing */}
         <mesh position={[0, 0, 0]} castShadow>
           <boxGeometry args={[0.7, 0.4, 0.08]} />

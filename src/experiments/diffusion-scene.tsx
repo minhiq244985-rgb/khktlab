@@ -2,7 +2,7 @@
 
 import { useRef, useMemo, useEffect, useState, useCallback } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Line } from '@react-three/drei';
+import { Line, Html } from '@react-three/drei';
 import * as THREE from 'three';
 
 export interface DiffusionData {
@@ -368,19 +368,21 @@ export default function DiffusionSceneComponent({
         </instancedMesh>
 
         {/* Nhãn */}
-        <group position={[-2.5, 3.2, 0]}>
-          <mesh>
-            <boxGeometry args={[safeGeom(1.8), safeGeom(0.3), safeGeom(0.05)]} />
-            <meshBasicMaterial color="#ef4444" />
-          </mesh>
-        </group>
-
-        <group position={[2.5, 3.2, 0]}>
-          <mesh>
-            <boxGeometry args={[safeGeom(1.6), safeGeom(0.3), safeGeom(0.05)]} />
-            <meshBasicMaterial color="#3b82f6" />
-          </mesh>
-        </group>
+        <Html position={[-2.4, 3.25, 0]} center>
+          <span className="px-2.5 py-1 rounded-lg bg-rose-950/90 border border-rose-400/50 text-xs font-bold text-rose-200 whitespace-nowrap">
+            Bên trái (Nồng độ cao: {data.leftConcentration})
+          </span>
+        </Html>
+        <Html position={[0, 3.55, 0]} center>
+          <span className="px-2.5 py-1 rounded-lg bg-amber-950/90 border border-amber-400/50 text-xs font-bold text-amber-200 whitespace-nowrap">
+            Màng bán thấm • Cân bằng: {data.equilibrium.toFixed(0)}%
+          </span>
+        </Html>
+        <Html position={[2.4, 3.25, 0]} center>
+          <span className="px-2.5 py-1 rounded-lg bg-blue-950/90 border border-blue-400/50 text-xs font-bold text-blue-200 whitespace-nowrap">
+            Bên phải (Nồng độ thấp: {data.rightConcentration})
+          </span>
+        </Html>
 
         {/* Mũi tên hướng khuếch tán */}
         {Array.from({ length: diffusionArrows.length / 2 }).map((_, i) => (
