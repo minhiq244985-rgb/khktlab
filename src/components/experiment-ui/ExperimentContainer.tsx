@@ -143,6 +143,7 @@ export function ExperimentContainer({
         gl={{
           antialias: !isMobile,
           alpha: true,
+          preserveDrawingBuffer: true,
           powerPreference: "high-performance",
           outputColorSpace: THREE.SRGBColorSpace,
           toneMapping: THREE.ACESFilmicToneMapping,

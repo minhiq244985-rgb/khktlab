@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import PwaClient from "@/components/PwaClient";
 import AiAssistant from "@/components/AiAssistant";
+import ExportLabPdfButton from "@/components/ExportLabPdfButton";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -209,6 +210,7 @@ export default function RootLayout({
       <body className="m-0 p-0">
         {children}
         <PwaClient />
+        <ExportLabPdfButton />
         <AiAssistant />
       </body>
     </html>
