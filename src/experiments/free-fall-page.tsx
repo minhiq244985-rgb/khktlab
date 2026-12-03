@@ -172,7 +172,7 @@ export default function FreeFallPage() {
         onClick={() => router.push("/experiments/free-fall/details")}
         className="w-full py-2.5 bg-gradient-to-r from-sky-100 to-sky-200 hover:from-sky-200 hover:to-sky-300 text-sky-800 font-medium text-sm rounded-lg transition-all border border-sky-300/50 flex items-center justify-center gap-2"
       >
-        📖 Lý thuyết & Hướng dẫn SGK Lớp 10
+        📖 Lý thuyết Rơi tự do &amp; Đo gia tốc g (SGK Lớp 10)
       </button>
     </div>
   );

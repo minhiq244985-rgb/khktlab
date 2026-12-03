@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import {
   ExperimentContainer,
   DataGrid,
@@ -132,6 +133,12 @@ export default function PeriodicTrendsPage() {
         onToggle={() => setShowDataPanel(!showDataPanel)}
       >
         {dataPanelContent}
+        <Link
+          href="/experiments/periodic-trends/details"
+          className="mt-3 w-full py-2.5 bg-gradient-to-r from-sky-100 to-sky-200 hover:from-sky-200 hover:to-sky-300 text-sky-800 font-medium text-sm rounded-lg transition-all border border-sky-300/50 flex items-center justify-center gap-2"
+        >
+          📖 Lý thuyết Định luật tuần hoàn (SGK Hóa 10)
+        </Link>
       </DataPanel>
     </>
   );

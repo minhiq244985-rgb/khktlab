@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useMemo } from 'react';
+import Link from 'next/link';
 import {
   ExperimentContainer,
   SimulationController,
@@ -228,6 +229,12 @@ export default function MitosisMeiosisPage() {
       {showControls && (
         <FloatingControlPanel initialPosition={{ x: typeof window !== 'undefined' ? window.innerWidth - 340 : 1260, y: 80 }}>
           {parameterControls}
+          <Link
+            href="/experiments/mitosis-meiosis/details"
+            className="mt-3 w-full py-2.5 bg-gradient-to-r from-sky-100 to-sky-200 hover:from-sky-200 hover:to-sky-300 text-sky-800 font-medium text-sm rounded-lg transition-all border border-sky-300/50 flex items-center justify-center gap-2"
+          >
+            📖 Lý thuyết Nguyên phân &amp; Giảm phân (SGK Sinh 10)
+          </Link>
         </FloatingControlPanel>
       )}
 
