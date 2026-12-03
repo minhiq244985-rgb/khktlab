@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useState, useMemo, useEffect } from "react";
 import { experiments, categories, gradeTabs, SubjectCategory } from "@/data/experiments";
 import { Star, Moon, Sun, Search, X, ArrowRight, Download, Layers } from "lucide-react";
+import OfflineDownloadButton from "@/components/OfflineDownloadButton";
 
 function getFavorites(): string[] {
   if (typeof window === "undefined") return [];
@@ -237,7 +238,8 @@ export default function Home() {
           <span className="text-emerald-400 font-semibold">Sinh Học</span> &{" "}
           <span className="text-amber-400 font-semibold">Toán Học</span>.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="flex flex-col items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href="#experiments"
             className="px-7 py-3 bg-linear-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold shadow-lg shadow-blue-500/25 hover:scale-105 transition-transform"
