@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useMemo, useEffect } from "react";
 import { experiments, categories, gradeTabs, SubjectCategory } from "@/data/experiments";
@@ -100,6 +100,7 @@ function Navbar({
         </div>
 
         <div className="flex items-center gap-2">
+          <OfflineDownloadButton compact />
           <button
             onClick={openPwaModal}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-linear-to-r from-blue-600/80 to-purple-600/80 hover:from-blue-500 hover:to-purple-500 text-white border border-white/15 transition-all"
@@ -253,6 +254,8 @@ export default function Home() {
             <Download size={16} className="text-purple-400" />
             <span>Cài Ứng Dụng (PC / iOS / Android)</span>
           </button>
+          </div>
+          <OfflineDownloadButton />
         </div>
       </section>
 
